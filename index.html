@@ -1306,12 +1306,9 @@
         ========================= */
 
         function escapeHtml(value) {
-            return String(value)
-                .replaceAll('&', '&')
-                .replaceAll('<', '<')
-                .replaceAll('>', '>')
-                .replaceAll('"', '"')
-                .replaceAll("'", ''');
+            const div = document.createElement('div');
+            div.textContent = String(value);
+            return div.innerHTML;
         }
 
         function setupFullscreenStateListener() {
